@@ -6,6 +6,10 @@ export default {
   base: process.env.GITHUB_ACTIONS ? '/landing-bang-olufsen/' : '/',
   plugins: [
     vituum({
+      pages: {
+        dir: './src/pages',
+        root: './',
+      },
       imports: {
         filenamePattern: {
           '+.css': [],
