@@ -29,30 +29,30 @@
 
 ### 320px
 
-![320px](./public/screenshots/320w.png)
+![320px](./screenshots/320w.png)
 
 ### 744px
 
-![744px](./public/screenshots/744w.png)
+![744px](./screenshots/744w.png)
 
 ### 1260px
 
-![1260px](./public/screenshots/1260w.png)
+![1260px](./screenshots/1260w.png)
 
 ## W3C CSS Validator
 
-![W3C CSS Validator 1](./public/screenshots/W3C-valid-1.png)
-![W3C CSS Validator 2](./public/screenshots/W3C-valid-2.png)
+![W3C CSS Validator 1](./screenshots/W3C-valid-1.png)
+![W3C CSS Validator 2](./screenshots/W3C-valid-2.png)
 
 ## PageSpeed Insights
 
 ### Mobile
 
-![PageSpeed Mobile](./public/screenshots/pagespeed-mobile.png)
+![PageSpeed Mobile](./screenshots/pagespeed-mobile.png)
 
 ### Desktop
 
-![PageSpeed Desktop](./public/screenshots/pagespeed-desktop.png)
+![PageSpeed Desktop](./screenshots/pagespeed-desktop.png)
 
 ## **Декомпозиція на BEM-блоки та архітектура стилів
 
