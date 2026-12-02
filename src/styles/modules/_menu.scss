@@ -6,25 +6,24 @@
   inset: 0;
   z-index: 100;
   display: none;
-  flex-direction: column;
-  padding-inline: vars.$container-px-mobile;
-  padding-block: 24px 40px;
   background-color: vars.$color-surface;
   color: vars.$color-ink;
   overflow-y: auto;
 
-  @include mixins.on-tablet {
-    padding-inline: vars.$container-px-tablet;
-    padding-block: 36px 48px;
-  }
-
-  @include mixins.on-desktop {
-    padding-inline: vars.$container-px-desktop;
+  &:target {
+    display: block;
   }
 }
 
-.menu.is-open {
+.menu__container {
   display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-block: 24px 40px;
+
+  @include mixins.on-tablet {
+    padding-block: 36px 48px;
+  }
 }
 
 .menu__top {
@@ -36,6 +35,17 @@
   @include mixins.on-tablet {
     margin-bottom: 64px;
   }
+}
+
+.menu__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: vars.$color-ink;
+
+  @include mixins.focus-ring;
 }
 
 .menu__list {
@@ -50,8 +60,15 @@
   font-size: 22px;
   font-weight: vars.$font-weight-bold;
   line-height: 1;
+  letter-spacing: -0.02em;
   text-decoration: none;
   color: vars.$color-ink;
+
+  &:hover {
+    color: vars.$color-accent;
+  }
+
+  @include mixins.focus-ring;
 }
 
 .menu__contacts {
@@ -63,11 +80,14 @@
 }
 
 .menu__phone {
+  width: fit-content;
   font-size: vars.$body-size;
   font-weight: vars.$font-weight-bold;
   line-height: 1.4;
   text-decoration: none;
   color: vars.$color-ink;
+
+  @include mixins.focus-ring;
 }
 
 .menu__cta {
@@ -80,4 +100,6 @@
   text-transform: uppercase;
   text-decoration: underline;
   color: vars.$color-ink;
+
+  @include mixins.focus-ring;
 }

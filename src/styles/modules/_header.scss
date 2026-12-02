@@ -5,24 +5,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: vars.$container-px-mobile;
   padding-block: 24px;
 
   @include mixins.on-tablet {
-    padding-inline: vars.$container-px-tablet;
     padding-block: 36px;
   }
-
-  @include mixins.on-desktop {
-    padding-inline: vars.$container-px-desktop;
-  }
-}
-
-.header__logo {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  color: vars.$color-ink;
 }
 
 .header__actions {
@@ -39,6 +26,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  width: 24px;
+  height: 24px;
   color: vars.$color-ink;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  @include mixins.focus-ring;
 }
