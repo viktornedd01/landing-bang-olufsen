@@ -44,4 +44,6 @@ for (const file of pngFiles) {
   }
 }
 
-console.log(`Processed ${pngFiles.length} PNG images into AVIF, WebP, and responsive PNG variants.`);
+console.log(
+  `Processed ${pngFiles.length} PNG images into AVIF, WebP, and responsive PNG variants.`,
+);
