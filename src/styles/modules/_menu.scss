@@ -1,0 +1,83 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  padding-inline: vars.$container-px-mobile;
+  padding-block: 24px 40px;
+  background-color: vars.$color-surface;
+  color: vars.$color-ink;
+  overflow-y: auto;
+
+  @include mixins.on-tablet {
+    padding-inline: vars.$container-px-tablet;
+    padding-block: 36px 48px;
+  }
+
+  @include mixins.on-desktop {
+    padding-inline: vars.$container-px-desktop;
+  }
+}
+
+.menu.is-open {
+  display: flex;
+}
+
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+
+  @include mixins.on-tablet {
+    margin-bottom: 64px;
+  }
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.menu__link {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1;
+  text-decoration: none;
+  color: vars.$color-ink;
+}
+
+.menu__contacts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64px;
+  gap: 8px;
+}
+
+.menu__phone {
+  font-size: vars.$body-size;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  text-decoration: none;
+  color: vars.$color-ink;
+}
+
+.menu__cta {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: vars.$color-ink;
+}
