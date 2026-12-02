@@ -1,53 +1,40 @@
 @use '../abstracts/variables' as vars;
 @use '../abstracts/mixins' as mixins;
 
-.contact-us {
-  padding-inline: vars.$container-px-mobile;
-
-  @include mixins.on-tablet {
-    padding-inline: vars.$container-px-tablet;
-  }
-
-  @include mixins.on-desktop {
-    padding-inline: vars.$container-px-desktop;
-  }
-}
-
 .contact-us__title {
   margin-bottom: 48px;
-  font-size: 32px;
+  font-size: vars.$section-title-mobile;
   font-weight: vars.$font-weight-bold;
   line-height: 1;
   letter-spacing: -0.02em;
   color: vars.$color-ink;
 
   @include mixins.on-tablet {
-    font-size: 40px;
+    font-size: vars.$section-title-tablet;
   }
 
   @include mixins.on-desktop {
-    font-size: 48px;
+    font-size: vars.$section-title-desktop;
   }
 }
 
 .contact-us__grid {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-
-  @include mixins.on-desktop {
-    display: grid;
-    grid-template-columns: 498px 411px;
-    justify-content: space-between;
-    align-items: start;
-    gap: 0;
-  }
+  row-gap: 48px;
 }
 
 .contact-us__form {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  @include mixins.on-tablet {
+    grid-column: span 3;
+  }
+
+  @include mixins.on-desktop {
+    grid-column: 1 / span 6;
+  }
 }
 
 .contact-us__input,
@@ -55,9 +42,8 @@
   width: 100%;
   border: 1px solid transparent;
   border-radius: 8px;
-  background-color: #f9f9f9;
+  background-color: vars.$color-surface;
   color: vars.$color-ink;
-  font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
   transition:
@@ -65,17 +51,21 @@
     background-color 0.2s ease;
 
   &:hover {
-    border-color: #d5d7de;
+    border-color: vars.$color-border-hover;
   }
 
   &:focus-visible {
     outline: none;
-    border-color: #f98921;
+    border-color: vars.$color-accent;
     background-color: vars.$color-white;
   }
 
   &:not(:placeholder-shown) {
-    background-color: #f9f9f9;
+    background-color: vars.$color-surface;
+  }
+
+  &:user-invalid {
+    border-color: vars.$color-error;
   }
 }
 
@@ -95,9 +85,18 @@
 }
 
 .contact-us__info {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  @include mixins.on-tablet {
+    grid-column: 4 / span 3;
+  }
+
+  @include mixins.on-desktop {
+    grid-column: 8 / span 5;
+  }
 }
 
 .contact-us__item {
@@ -109,12 +108,19 @@
 .contact-us__label {
   font-size: 14px;
   line-height: 1.4;
-  color: #797b80;
+  color: vars.$color-muted;
 }
 
 .contact-us__value {
-  font-size: 16px;
+  width: fit-content;
+  font-size: vars.$body-size;
   line-height: 1.4;
   text-decoration: none;
   color: vars.$color-ink;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include mixins.focus-ring;
 }
