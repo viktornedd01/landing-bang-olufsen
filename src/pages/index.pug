@@ -14,21 +14,21 @@
       title: 'BEOSOUND A5',
       description: 'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.',
       price: '$ 1299.00',
-      image: '/src/assets/images/rec-1.png',
+      base: '/src/assets/images/rec-1',
       alt: 'Beosound A5 portable speaker'
     },
     {
       title: 'BEOPLAY HX',
       description: 'Wireless noise-cancelling headphones. Listen in comfort whether you’re on a call, working from home or taking a moment for yourself.',
       price: '$ 499.00',
-      image: '/src/assets/images/rec-2.png',
+      base: '/src/assets/images/rec-2',
       alt: 'Beoplay HX headphones'
     },
     {
       title: 'BEOSOUND THEATRE',
       description: 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV, and last for generations.',
       price: '$ 3199.00',
-      image: '/src/assets/images/rec-3.png',
+      base: '/src/assets/images/rec-3',
       alt: 'Beosound Theatre soundbar'
     }
   ];
@@ -37,22 +37,22 @@
     {
       title: 'Headphones & earphones',
       photos: [
-        { src: '/src/assets/images/cat-1.png', alt: 'Category 1 photo 1' },
-        { src: '/src/assets/images/cat-2.png', alt: 'Category 1 photo 2' }
+        { base: '/src/assets/images/cat-1', alt: 'Beoplay EX earphones' },
+        { base: '/src/assets/images/cat-2', alt: 'Beoplay EQ earphones' }
       ]
     },
     {
       title: 'Speakers',
       photos: [
-        { src: '/src/assets/images/cat-3.png', alt: 'Category 2 photo 1' },
-        { src: '/src/assets/images/cat-4.png', alt: 'Category 2 photo 2' }
+        { base: '/src/assets/images/cat-3', alt: 'Beosound A1 portable speaker' },
+        { base: '/src/assets/images/cat-4', alt: 'Beosound Explore speaker' }
       ]
     },
     {
       title: 'Audio sunglasses',
       photos: [
-        { src: '/src/assets/images/cat-5.png', alt: 'Category 3 photo 1' },
-        { src: '/src/assets/images/cat-6.png', alt: 'Category 3 photo 2' }
+        { base: '/src/assets/images/cat-5', alt: 'Beosound Balance speaker' },
+        { base: '/src/assets/images/cat-6', alt: 'Beosound Core audio hub' }
       ]
     }
   ];
@@ -75,6 +75,40 @@
     }
   ];
 
+mixin responsivePicture({ base, alt, width, height, sizes, imgClass = '', lazy = true })
+  picture
+    source(
+      type='image/avif',
+      srcset=`${base}-480w.avif 480w, ${base}-960w.avif 960w, ${base}-1440w.avif 1440w`,
+      sizes=sizes
+    )
+    source(
+      type='image/webp',
+      srcset=`${base}-480w.webp 480w, ${base}-960w.webp 960w, ${base}-1440w.webp 1440w`,
+      sizes=sizes
+    )
+    if lazy
+      img(
+        class=imgClass,
+        src=`${base}.png`,
+        srcset=`${base}-480w.png 480w, ${base}-960w.png 960w, ${base}-1440w.png 1440w`,
+        sizes=sizes,
+        alt=alt,
+        width=width,
+        height=height,
+        loading='lazy'
+      )
+    else
+      img(
+        class=imgClass,
+        src=`${base}.png`,
+        srcset=`${base}-480w.png 480w, ${base}-960w.png 960w, ${base}-1440w.png 1440w`,
+        sizes=sizes,
+        alt=alt,
+        width=width,
+        height=height
+      )
+
 doctype html
 html(lang='en')
   head
@@ -95,12 +129,15 @@ html(lang='en')
     link(rel='stylesheet', href='/src/styles/main.scss')
   body#top
     section.hero
-      img.hero__media(
-        src='/src/assets/images/hero.png',
-        alt='Bang & Olufsen Beosound speaker in interior',
-        width='1260',
-        height='720'
-      )
+      +responsivePicture({
+        base: '/src/assets/images/hero',
+        alt: 'Bang & Olufsen Beosound speaker in interior',
+        width: '1260',
+        height: '720',
+        sizes: '100vw',
+        imgClass: 'hero__media',
+        lazy: false,
+      })
       .hero__overlay
         .l-container.hero__inner
           header.header.hero__header
@@ -152,13 +189,16 @@ html(lang='en')
             each product in recommendedItems
               article.product-card.recommended__item
                 .product-card__media
-                  img.product-card__image(
-                    src=product.image,
-                    alt=product.alt,
-                    width='324',
-                    height='324',
-                    loading='lazy'
-                  )
+                  +responsivePicture({
+                    base: product.base,
+                    alt: product.alt,
+                    width: '324',
+                    height: '324',
+                    sizes:
+                      '(min-width: 1260px) 324px, (min-width: 744px) 480px, 100vw',
+                    imgClass: 'product-card__image',
+                    lazy: true,
+                  })
                 h3.product-card__title= product.title
                 p.product-card__description= product.description
                 p.product-card__price= product.price
@@ -175,25 +215,30 @@ html(lang='en')
                 .l-grid.categories__photos
                   each photo, index in group.photos
                     .categories__photo-box(class=`categories__photo-box--${index + 1}`)
-                      img.categories__photo(
-                        src=photo.src,
-                        alt=photo.alt,
-                        width='672',
-                        height='324',
-                        loading='lazy'
-                      )
+                      +responsivePicture({
+                        base: photo.base,
+                        alt: photo.alt,
+                        width: '672',
+                        height: '324',
+                        sizes:
+                          '(min-width: 1260px) 672px, (min-width: 744px) 480px, 50vw',
+                        imgClass: 'categories__photo',
+                        lazy: true,
+                      })
                 h3.categories__label= group.title
           .categories__action
             a.button(href='#recommended') View all
 
       section#about-us.about-us
-        img.about-us__banner(
-          src='/src/assets/images/about-us.png',
-          alt='Bang & Olufsen audio system',
-          width='1260',
-          height='460',
-          loading='lazy'
-        )
+        +responsivePicture({
+          base: '/src/assets/images/about-us',
+          alt: 'Bang & Olufsen audio system',
+          width: '1260',
+          height: '460',
+          sizes: '100vw',
+          imgClass: 'about-us__banner',
+          lazy: true,
+        })
         .about-us__content
           .l-container
             .l-grid.about-us__grid
