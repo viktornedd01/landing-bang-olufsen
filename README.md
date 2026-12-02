@@ -1,89 +1,82 @@
-# Keepsake Landing Page
+# Bang & Olufsen
 
-Адаптивний лендінг портфоліо-агенції Keepsake на Vite, Vituum, Pug та SCSS.
+Адаптивний лендінг Bang & Olufsen на Pug, SCSS та Vite
 
-## Демо
+Варіант 1.
 
-- GitHub Pages: https://viktornedd01.github.io/landing-keepsake-vite/
-- Репозиторій: https://github.com/viktornedd01/landing-keepsake-vite
+- **Демо:** https://viktornedd01.github.io/landing-bang-olufsen/
 
-## Середовище та команди
+- **Макет:** https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211
 
-- Node.js 20+, npm 10+
-- `npm install`
-- `npm run dev`
-- `npm run build`
-- `npm run preview`
-- `npm run format`
-- `npm run lint`
-- `npm run images`
+## Реалізовано
+- Верстка на Pug (макет, міксини, масиви даних, меню на `:target`).
+- Модульні стилі на SCSS, адаптивна сітка. 
+- Адаптивні зображення (`AVIF`, `WebP`, `PNG`, `<picture>`).
+- Збірка через Vite і деплой на GitHub Pages через GitHub Actions.
 
-## Структура проєкту
+## Команди запуску
 
-```text
-landing-keepsake-vite/
-|-- .github/
-|   `-- workflows/
-|       `-- deploy.yml
-|-- .husky/
-|-- src/
-|   |-- assets/
-|   |-- data/
-|   |-- layouts/
-|   |-- mixins/
-|   |-- pages/
-|   |-- partials/
-|   `-- styles/
-|       |-- base/
-|       |-- components/
-|       |-- layout/
-|       |-- utils/
-|       `-- main.scss
-|-- .browserslistrc
-|-- .prettierrc
-|-- .stylelintrc.json
-|-- postcss.config.js
-|-- vite.config.js
-`-- package.json
-```
+- npm install
+- npm run dev
+- npm run build
+- npm run preview
+- npm run lint
+- npm run format
+-npm run images
 
-### Архітектура Pug
+## Pixel Perfect
+### 320px
+![320px](./public/screenshots/320w.png)
 
-- `extends`, `block`, `append` / `prepend`, `include`
-- Дані у масивах об'єктів: `each`, умови, `case`
-- Міксин `<picture>`, AVIF, WebP, JPG fallback, `srcset`, `sizes`, `width`, `height`, `loading="lazy"`
+### 744px
+![744px](./public/screenshots/744w.png)
 
-### Архітектура SCSS
+### 1260px
+![1260px](./public/screenshots/1260w.png)
 
-- `@use`, `@forward` (без `@import`), `sass:color`, змінні, мапи, функція, міксин медіазапитів (mobile-first)
-- БЕМ (`&__element`, `&--modifier`), вкладеність `<= 3`, без ID-селекторів і `!important`
+## W3C CSS Validator
+![W3C CSS Validator 1](./public/screenshots/W3C-valid-1.png)
+![W3C CSS Validator 2](./public/screenshots/W3C-valid-2.png)
 
-## Інструменти
+## PageSpeed Insights
+### Mobile
+![PageSpeed Mobile](./public/screenshots/pagespeed-mobile.png)
 
-- Vite - збірка, dev-сервер, мініфікація
-- Vituum, `@vituum/vite-plugin-pug` - Pug та стилі у Vite
-- SCSS - препроцесор
-- PostCSS, Autoprefixer - вендорні префікси за `.browserslistrc`
-- `sharp` - оптимізація зображень (AVIF, WebP, JPG)
-- Prettier, `@prettier/plugin-pug` - форматування
-- Stylelint, `stylelint-config-standard-scss` - лінтинг SCSS
-- Husky, `lint-staged` - `pre-commit`
-- GitHub Actions - автозбірка та деплой на GitHub Pages
+### Desktop
+![PageSpeed Desktop](./public/screenshots/pagespeed-desktop.png)
 
-## Browserslist
 
-```text
-> 0.5%
-last 2 versions
-Firefox ESR
-not dead
-not IE 11
-```
+## **Декомпозиція на BEM-блоки та архітектура стилів
 
-## До і після оптимізації
+Основні BEM-блоки сторінки:
 
-- CSS: ~32 KB (SCSS) -> 18.83 KB (4.42 KB gzip)
-- Картка зображення: ~180-250 KB (JPG) -> ~4.1-8.7 KB (AVIF/WebP 400w/800w)
-- Усі зображення: ~2.4 MB -> ~175 KB
+- `header` та `logo` — шапка з логотипом, телефоном та кнопкою відкриття меню;
+- `menu` — навігаційне меню на `:target` із посиланнями по секціях і контактами;
+- `hero` — перший екран із фоновим адаптивним зображенням і заголовком `h1`;
+- `recommended` та `product-card` — секція рекомендованих товарів і картки товарів;
+- `categories` — категорії аудіотехніки з парами фотографій і кнопкою переходу;
+- `about-us` — банер та інформаційний блок про бренд;
+- `contact-us` — форма зворотного зв'язку та контактні дані;
+- `footer` — підвал сторінки.
 
-**Автор:** Недільський Віктор
+### Архітектура стилів
+
+- `src/styles/abstracts/` — змінні, токени, міксини;
+- `src/styles/base/` — базові стилі та скидання;
+- `src/styles/layout/` — контейнери та сітка;
+- `src/styles/modules/` — окремі файли під кожен блок;
+- `src/styles/state/` та `src/styles/theme/` — стани та теми;
+- `src/styles/main.scss` — головний файл імпортів.
+
+## Сітка та її реалізація
+
+Сітка реалізована на CSS Grid із mobile-first підходом:
+
+- Мобільний (`320px`): 2 колонки;
+- Планшет (`744px`): 6 колонок;
+- Десктоп (`1260px`): 12 колонок.
+
+
+
+## Автор: Недільський Віктор
+
