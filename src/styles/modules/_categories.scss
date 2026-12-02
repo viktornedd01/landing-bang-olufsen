@@ -1,0 +1,81 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.categories {
+  padding-inline: vars.$container-px-mobile;
+
+  @include mixins.on-tablet {
+    padding-inline: vars.$container-px-tablet;
+  }
+
+  @include mixins.on-desktop {
+    padding-inline: vars.$container-px-desktop;
+  }
+}
+
+.categories__title {
+  margin-bottom: 48px;
+  font-size: 32px;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: vars.$color-ink;
+
+  @include mixins.on-tablet {
+    margin-bottom: 56px;
+    font-size: 40px;
+  }
+
+  @include mixins.on-desktop {
+    font-size: 48px;
+  }
+}
+
+.categories__list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin-bottom: 40px;
+
+  @include mixins.on-tablet {
+    gap: 56px;
+  }
+}
+
+.categories__photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 16px;
+
+  @include mixins.on-tablet {
+    gap: 24px;
+  }
+}
+
+.categories__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: vars.$color-surface;
+
+  @include mixins.on-tablet {
+    aspect-ratio: 3 / 2;
+  }
+
+  @include mixins.on-desktop {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+.categories__label {
+  font-size: 18px;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  color: vars.$color-ink;
+
+  @include mixins.on-tablet {
+    font-size: 24px;
+  }
+}

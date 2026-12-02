@@ -1,0 +1,26 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding-inline: 48px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #f98921;
+  color: vars.$color-white;
+  font-family: inherit;
+  font-size: vars.$body-size;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include mixins.on-desktop {
+    width: auto;
+    min-width: 324px;
+  }
+}

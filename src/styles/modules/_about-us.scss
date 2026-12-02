@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.about-us__banner {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+
+  @include mixins.on-tablet {
+    height: 400px;
+  }
+
+  @include mixins.on-desktop {
+    height: 460px;
+  }
+}
+
+.about-us__content {
+  padding-inline: vars.$container-px-mobile;
+  padding-block: 48px;
+  background-color: #fcfaef;
+  color: vars.$color-ink;
+
+  @include mixins.on-tablet {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+    padding-inline: vars.$container-px-tablet;
+    padding-block: 120px;
+  }
+
+  @include mixins.on-desktop {
+    grid-template-columns: 5fr 4fr;
+    column-gap: 111px;
+    padding-inline: vars.$container-px-desktop;
+  }
+}
+
+.about-us__title {
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  @include mixins.on-tablet {
+    margin-bottom: 0;
+    font-size: 40px;
+  }
+
+  @include mixins.on-desktop {
+    font-size: 48px;
+  }
+}
+
+.about-us__text {
+  font-size: vars.$body-size;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.15px;
+}
