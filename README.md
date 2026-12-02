@@ -9,8 +9,9 @@
 - **Макет:** https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211
 
 ## Реалізовано
+
 - Верстка на Pug (макет, міксини, масиви даних, меню на `:target`).
-- Модульні стилі на SCSS, адаптивна сітка. 
+- Модульні стилі на SCSS, адаптивна сітка.
 - Адаптивні зображення (`AVIF`, `WebP`, `PNG`, `<picture>`).
 - Збірка через Vite і деплой на GitHub Pages через GitHub Actions.
 
@@ -22,29 +23,36 @@
 - npm run preview
 - npm run lint
 - npm run format
--npm run images
+  -npm run images
 
 ## Pixel Perfect
+
 ### 320px
+
 ![320px](./public/screenshots/320w.png)
 
 ### 744px
+
 ![744px](./public/screenshots/744w.png)
 
 ### 1260px
+
 ![1260px](./public/screenshots/1260w.png)
 
 ## W3C CSS Validator
+
 ![W3C CSS Validator 1](./public/screenshots/W3C-valid-1.png)
 ![W3C CSS Validator 2](./public/screenshots/W3C-valid-2.png)
 
 ## PageSpeed Insights
+
 ### Mobile
+
 ![PageSpeed Mobile](./public/screenshots/pagespeed-mobile.png)
 
 ### Desktop
-![PageSpeed Desktop](./public/screenshots/pagespeed-desktop.png)
 
+![PageSpeed Desktop](./public/screenshots/pagespeed-desktop.png)
 
 ## **Декомпозиція на BEM-блоки та архітектура стилів
 
@@ -76,7 +84,4 @@
 - Планшет (`744px`): 6 колонок;
 - Десктоп (`1260px`): 12 колонок.
 
-
-
 ## Автор: Недільський Віктор
-
