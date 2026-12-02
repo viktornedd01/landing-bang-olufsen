@@ -75,17 +75,11 @@
     }
   ];
 
-mixin responsivePicture({ base, alt, width, height, sizes, imgClass = '', lazy = true, include1440 = false })
+mixin responsivePicture({ base, alt, width, height, sizes, imgClass = '', lazy = true, widths = ['480', '960'] })
   -
-    const avifSrcset = include1440
-      ? `${base}-480w.avif 480w, ${base}-960w.avif 960w, ${base}-1440w.avif 1440w`
-      : `${base}-480w.avif 480w, ${base}-960w.avif 960w`;
-    const webpSrcset = include1440
-      ? `${base}-480w.webp 480w, ${base}-960w.webp 960w, ${base}-1440w.webp 1440w`
-      : `${base}-480w.webp 480w, ${base}-960w.webp 960w`;
-    const pngSrcset = include1440
-      ? `${base}-480w.png 480w, ${base}-960w.png 960w, ${base}-1440w.png 1440w`
-      : `${base}-480w.png 480w, ${base}-960w.png 960w`;
+    const avifSrcset = widths.map((w) => `${base}-${w}w.avif ${w}w`).join(', ');
+    const webpSrcset = widths.map((w) => `${base}-${w}w.webp ${w}w`).join(', ');
+    const pngSrcset = widths.map((w) => `${base}-${w}w.png ${w}w`).join(', ');
 
   picture
     source(type='image/avif', srcset=avifSrcset, sizes=sizes)
@@ -140,7 +134,7 @@ html(lang='en')
         sizes: '100vw',
         imgClass: 'hero__media',
         lazy: false,
-        include1440: true,
+        widths: ['480', '960', '1440'],
       })
       .hero__overlay
         .l-container.hero__inner
@@ -202,6 +196,7 @@ html(lang='en')
                       '(min-width: 1260px) 324px, (min-width: 744px) 480px, 100vw',
                     imgClass: 'product-card__image',
                     lazy: true,
+                    widths: ['480'],
                   })
                 h3.product-card__title= product.title
                 p.product-card__description= product.description
@@ -228,6 +223,7 @@ html(lang='en')
                           '(min-width: 1260px) 672px, (min-width: 744px) 480px, 50vw',
                         imgClass: 'categories__photo',
                         lazy: true,
+                        widths: ['480', '960'],
                       })
                 h3.categories__label= group.title
           .categories__action
@@ -242,7 +238,7 @@ html(lang='en')
           sizes: '100vw',
           imgClass: 'about-us__banner',
           lazy: true,
-          include1440: true,
+          widths: ['480', '960', '1440'],
         })
         .about-us__content
           .l-container
