@@ -1,0 +1,44 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: vars.$container-px-mobile;
+  padding-block: 24px;
+
+  @include mixins.on-tablet {
+    padding-inline: vars.$container-px-tablet;
+    padding-block: 36px;
+  }
+
+  @include mixins.on-desktop {
+    padding-inline: vars.$container-px-desktop;
+  }
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: vars.$color-ink;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @include mixins.on-tablet {
+    gap: 32px;
+  }
+}
+
+.header__icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: vars.$color-ink;
+}
