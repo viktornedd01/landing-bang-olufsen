@@ -1,1 +1,8 @@
 // Bang & Olufsen landing styles (BEM + SMACSS)
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+@use 'base/reset';
+@use 'theme/theme';
+@use 'layout/layout';
+@use 'state/state';
+@use 'modules/product-card';

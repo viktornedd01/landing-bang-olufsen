@@ -1,0 +1,33 @@
+@use '../abstracts/variables' as vars;
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-card__media {
+  background-color: vars.$color-surface;
+}
+
+.product-card__title {
+  font-size: vars.$card-title-size;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  color: vars.$color-ink;
+}
+
+.product-card__description {
+  font-size: vars.$body-size;
+  font-weight: vars.$font-weight-regular;
+  line-height: 1.4;
+  letter-spacing: 0.15px;
+  color: vars.$color-ink;
+}
+
+.product-card__price {
+  font-size: vars.$price-size;
+  font-weight: vars.$font-weight-bold;
+  line-height: 1.4;
+  color: vars.$color-ink;
+}

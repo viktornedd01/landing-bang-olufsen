@@ -1,0 +1,29 @@
+@use '../abstracts/variables' as vars;
+
+.l-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: vars.$container-px-mobile;
+
+  @media (min-width: vars.$bp-tablet) {
+    padding-inline: vars.$container-px-tablet;
+  }
+
+  @media (min-width: vars.$bp-desktop) {
+    max-width: vars.$bp-desktop;
+    padding-inline: vars.$container-px-desktop;
+  }
+}
+
+.l-grid {
+  display: grid;
+  gap: vars.$grid-gap-mobile;
+
+  @media (min-width: vars.$bp-tablet) {
+    gap: vars.$grid-gap-tablet;
+  }
+
+  @media (min-width: vars.$bp-desktop) {
+    gap: vars.$grid-gap-desktop;
+  }
+}
