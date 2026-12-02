@@ -3,7 +3,10 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const inputDir = path.resolve('src/assets/images');
+const outputDir = path.resolve('public/assets/images');
 const widths = [480, 960, 1440];
+
+await fs.mkdir(outputDir, { recursive: true });
 
 const entries = await fs.readdir(inputDir, { withFileTypes: true });
 const pngFiles = entries
@@ -22,28 +25,27 @@ for (const file of pngFiles) {
     targetWidths.push(originalWidth);
   }
 
-  for (const width of targetWidths) {
-    const avifOut = path.join(inputDir, `${baseName}-${width}w.avif`);
-    const webpOut = path.join(inputDir, `${baseName}-${width}w.webp`);
-    const pngOut = path.join(inputDir, `${baseName}-${width}w.png`);
+  // Копіюємо оригінал PNG у public/assets/images для fallback src
+  await fs.copyFile(fullPath, path.join(outputDir, `${baseName}.png`));
 
+  for (const width of targetWidths) {
     await sharp(fullPath)
       .resize({ width, withoutEnlargement: true })
       .avif({ quality: 65 })
-      .toFile(avifOut);
+      .toFile(path.join(outputDir, `${baseName}-${width}w.avif`));
 
     await sharp(fullPath)
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 80 })
-      .toFile(webpOut);
+      .toFile(path.join(outputDir, `${baseName}-${width}w.webp`));
 
     await sharp(fullPath)
       .resize({ width, withoutEnlargement: true })
       .png({ compressionLevel: 9 })
-      .toFile(pngOut);
+      .toFile(path.join(outputDir, `${baseName}-${width}w.png`));
   }
 }
 
 console.log(
-  `Processed ${pngFiles.length} PNG images into AVIF, WebP, and responsive PNG variants.`,
+  `Processed ${pngFiles.length} PNG images into public/assets/images (AVIF, WebP, PNG).`,
 );
