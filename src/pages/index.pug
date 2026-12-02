@@ -1,0 +1,239 @@
+-
+  const phoneDisplay = '+1 234 5555-55-55';
+  const phoneHref = 'tel:+123455555555';
+
+  const navLinks = [
+    { label: 'Recommended', href: '#recommended' },
+    { label: 'Categories', href: '#categories' },
+    { label: 'About Us', href: '#about-us' },
+    { label: 'Contact Us', href: '#contact-us' }
+  ];
+
+  const recommendedItems = [
+    {
+      title: 'BEOSOUND A5',
+      description: 'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.',
+      price: '$ 1299.00',
+      image: '/src/assets/images/rec-1.png',
+      alt: 'Beosound A5 portable speaker'
+    },
+    {
+      title: 'BEOPLAY HX',
+      description: 'Wireless noise-cancelling headphones. Listen in comfort whether you’re on a call, working from home or taking a moment for yourself.',
+      price: '$ 499.00',
+      image: '/src/assets/images/rec-2.png',
+      alt: 'Beoplay HX headphones'
+    },
+    {
+      title: 'BEOSOUND THEATRE',
+      description: 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV, and last for generations.',
+      price: '$ 3199.00',
+      image: '/src/assets/images/rec-3.png',
+      alt: 'Beosound Theatre soundbar'
+    }
+  ];
+
+  const categoryGroups = [
+    {
+      title: 'Headphones & earphones',
+      photos: [
+        { src: '/src/assets/images/cat-1.png', alt: 'Category 1 photo 1' },
+        { src: '/src/assets/images/cat-2.png', alt: 'Category 1 photo 2' }
+      ]
+    },
+    {
+      title: 'Speakers',
+      photos: [
+        { src: '/src/assets/images/cat-3.png', alt: 'Category 2 photo 1' },
+        { src: '/src/assets/images/cat-4.png', alt: 'Category 2 photo 2' }
+      ]
+    },
+    {
+      title: 'Audio sunglasses',
+      photos: [
+        { src: '/src/assets/images/cat-5.png', alt: 'Category 3 photo 1' },
+        { src: '/src/assets/images/cat-6.png', alt: 'Category 3 photo 2' }
+      ]
+    }
+  ];
+
+  const contactItems = [
+    {
+      label: 'Phone',
+      value: '+1 234 5555-55-55',
+      href: 'tel:+123455555555'
+    },
+    {
+      label: 'Email',
+      value: 'hello@bang-olufsen.com',
+      href: 'mailto:hello@bang-olufsen.com'
+    },
+    {
+      label: 'Address',
+      value: '400 first ave. suite 700 Minneapolis, MN 55401',
+      href: 'https://maps.google.com/?q=400+First+Ave+Suite+700+Minneapolis+MN+55401'
+    }
+  ];
+
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    meta(
+      name='description',
+      content='Bang & Olufsen responsive landing page featuring wireless speakers, headphones, soundbars, and home audio design.'
+    )
+    link(rel='icon', type='image/svg+xml', href='/src/assets/icons/logo.svg')
+    title Bang & Olufsen
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(
+      href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap',
+      rel='stylesheet'
+    )
+    link(rel='stylesheet', href='/src/styles/main.scss')
+  body#top
+    section.hero
+      img.hero__media(
+        src='/src/assets/images/hero.png',
+        alt='Bang & Olufsen Beosound speaker in interior',
+        width='1260',
+        height='720'
+      )
+      .hero__overlay
+        .l-container.hero__inner
+          header.header.hero__header
+            a.logo(href='#top', aria-label='Bang & Olufsen home')
+              img.logo__img(
+                src='/src/assets/icons/logo.svg',
+                alt='Bang & Olufsen',
+                width='188',
+                height='16'
+              )
+            .header__actions
+              a.header__icon-link(href=phoneHref, aria-label='Call us')
+                img(src='/src/assets/icons/icon-phone.svg', alt='', width='24', height='24')
+              a.header__icon-link(href='#menu', aria-label='Open menu')
+                img(src='/src/assets/icons/icon-burger.svg', alt='', width='24', height='24')
+
+          .hero__content
+            h1.hero__title
+              | Your senses.
+              br
+              | Set free.
+
+    aside#menu.menu(aria-label='Site navigation')
+      .l-container.menu__container
+        .menu__top
+          a.logo(href='#top', aria-label='Bang & Olufsen home')
+            img.logo__img(
+              src='/src/assets/icons/logo.svg',
+              alt='Bang & Olufsen',
+              width='188',
+              height='16'
+            )
+          a.menu__close(href='#top', aria-label='Close menu')
+            img(src='/src/assets/icons/icon-close.svg', alt='', width='24', height='24')
+        nav.menu__nav
+          ul.menu__list
+            each item in navLinks
+              li.menu__item
+                a.menu__link(href=item.href)= item.label
+        .menu__contacts
+          a.menu__phone(href=phoneHref)= phoneDisplay
+          a.menu__cta(href=phoneHref) Call to order
+
+    main
+      section#recommended.recommended
+        .l-container
+          h2.recommended__title Recommended
+          .l-grid.recommended__list
+            each product in recommendedItems
+              article.product-card.recommended__item
+                .product-card__media
+                  img.product-card__image(
+                    src=product.image,
+                    alt=product.alt,
+                    width='324',
+                    height='324',
+                    loading='lazy'
+                  )
+                h3.product-card__title= product.title
+                p.product-card__description= product.description
+                p.product-card__price= product.price
+
+      section#categories.categories
+        .l-container
+          h2.categories__title
+            | Sound. Vision.
+            br
+            | It’s your pick.
+          .categories__list
+            each group in categoryGroups
+              article.categories__group
+                .l-grid.categories__photos
+                  each photo, index in group.photos
+                    .categories__photo-box(class=`categories__photo-box--${index + 1}`)
+                      img.categories__photo(
+                        src=photo.src,
+                        alt=photo.alt,
+                        width='672',
+                        height='324',
+                        loading='lazy'
+                      )
+                h3.categories__label= group.title
+          .categories__action
+            a.button(href='#recommended') View all
+
+      section#about-us.about-us
+        img.about-us__banner(
+          src='/src/assets/images/about-us.png',
+          alt='Bang & Olufsen audio system',
+          width='1260',
+          height='460',
+          loading='lazy'
+        )
+        .about-us__content
+          .l-container
+            .l-grid.about-us__grid
+              h2.about-us__title Timeless, for 50 years and counting
+              p.about-us__text
+                | Bang & Olufsen is expanding its Recreated Classics Program with the launch of Beosystem 9000c, a fully restored and reimagined version of our iconic CD player from the 1990s, paired with powerful modern Beolab 28 speakers.
+
+      section#contact-us.contact-us
+        .l-container
+          h2.contact-us__title Contact us
+          .l-grid.contact-us__grid
+            form.contact-us__form(action='#', method='post')
+              label.visually-hidden(for='contact-name') Name
+              input#contact-name.contact-us__input(
+                type='text',
+                name='name',
+                autocomplete='name',
+                placeholder='Name',
+                required
+              )
+              label.visually-hidden(for='contact-email') Email
+              input#contact-email.contact-us__input(
+                type='email',
+                name='email',
+                autocomplete='email',
+                placeholder='Email',
+                required
+              )
+              label.visually-hidden(for='contact-message') Message
+              textarea#contact-message.contact-us__textarea(
+                name='message',
+                placeholder='Message',
+                required
+              )
+              .contact-us__submit
+                button.button(type='submit') Send
+            .contact-us__info
+              each contact in contactItems
+                .contact-us__item
+                  span.contact-us__label= contact.label
+                  a.contact-us__value(href=contact.href)= contact.value
+
+    footer.footer
