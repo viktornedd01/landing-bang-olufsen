@@ -6,20 +6,34 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  max-width: 324px;
   min-height: 56px;
   padding-inline: 48px;
   border: 0;
   border-radius: 8px;
-  background-color: #f98921;
+  background-color: vars.$color-accent;
   color: vars.$color-white;
-  font-family: inherit;
   font-size: vars.$body-size;
   font-weight: vars.$font-weight-bold;
   line-height: 1.4;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 
-  @include mixins.on-desktop {
+  &:hover {
+    background-color: vars.$color-hover-dark;
+    color: vars.$color-white;
+  }
+
+  &:active {
+    background-color: vars.$color-hover-dark;
+  }
+
+  @include mixins.focus-ring(3px);
+
+  @include mixins.on-tablet {
     width: auto;
     min-width: 324px;
   }
