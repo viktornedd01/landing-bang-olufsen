@@ -1,0 +1,14 @@
+aside#menu.menu(aria-label='Site navigation')
+  .menu__top
+    a.header__logo(href='#top', aria-label='Bang & Olufsen home')
+      img(src='/assets/icons/logo.svg', alt='Bang & Olufsen')
+    a.header__icon-link(href='#top', aria-label='Close menu')
+      img(src='/assets/icons/icon-close.svg', alt='')
+  nav.menu__nav
+    ul.menu__list
+      each link in siteData.nav
+        li.menu__item
+          a.menu__link(href=link.href)= link.label
+  .menu__contacts
+    a.menu__phone(href=siteData.phoneHref)= siteData.phoneDisplay
+    a.menu__cta(href=siteData.phoneHref) Call to order
