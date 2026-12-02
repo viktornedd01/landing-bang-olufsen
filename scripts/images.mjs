@@ -46,6 +46,4 @@ for (const file of pngFiles) {
   }
 }
 
-console.log(
-  `Processed ${pngFiles.length} PNG images into public/assets/images (AVIF, WebP, PNG).`,
-);
+console.log(`Processed ${pngFiles.length} PNG images into public/assets/images (AVIF, WebP, PNG).`);
