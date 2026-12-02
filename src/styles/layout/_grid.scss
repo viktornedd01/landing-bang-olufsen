@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: vars.$grid-gap-mobile;
+
+  @include mixins.on-tablet {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: vars.$grid-gap-tablet;
+  }
+
+  @include mixins.on-desktop {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: vars.$grid-gap-desktop;
+  }
+}
+
+.l-grid--debug {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(249 137 33 / 14%) 0,
+      rgb(249 137 33 / 14%) calc((100% - 20px) / 2),
+      transparent calc((100% - 20px) / 2),
+      transparent calc((100% - 20px) / 2 + 20px)
+    );
+
+    @include mixins.on-tablet {
+      background-image: repeating-linear-gradient(
+        to right,
+        rgb(249 137 33 / 14%) 0,
+        rgb(249 137 33 / 14%) calc((100% - 120px) / 6),
+        transparent calc((100% - 120px) / 6),
+        transparent calc((100% - 120px) / 6 + 24px)
+      );
+    }
+
+    @include mixins.on-desktop {
+      background-image: repeating-linear-gradient(
+        to right,
+        rgb(249 137 33 / 14%) 0,
+        rgb(249 137 33 / 14%) calc((100% - 264px) / 12),
+        transparent calc((100% - 264px) / 12),
+        transparent calc((100% - 264px) / 12 + 24px)
+      );
+    }
+  }
+}

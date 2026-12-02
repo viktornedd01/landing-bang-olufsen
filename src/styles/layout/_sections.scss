@@ -1,0 +1,53 @@
+@use '../abstracts/mixins' as mixins;
+
+.recommended {
+  padding-block: 64px 48px;
+
+  @include mixins.on-tablet {
+    padding-block: 120px 60px;
+  }
+
+  @include mixins.on-desktop {
+    padding-block: 120px 60px;
+  }
+}
+
+.categories {
+  padding-block: 48px 64px;
+
+  @include mixins.on-tablet {
+    padding-block: 60px 120px;
+  }
+
+  @include mixins.on-desktop {
+    padding-block: 60px 120px;
+  }
+}
+
+.about-us {
+  padding-top: 48px;
+
+  @include mixins.on-tablet {
+    padding-top: 60px;
+  }
+
+  @include mixins.on-desktop {
+    padding-top: 60px;
+  }
+}
+
+.contact-us {
+  padding-block: 64px 72px;
+
+  @include mixins.on-tablet {
+    padding-block: 120px;
+  }
+
+  @include mixins.on-desktop {
+    padding-block: 120px;
+  }
+}
+
+.footer {
+  min-height: 48px;
+}

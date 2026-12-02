@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.l-container {
+  width: 100%;
+  max-width: vars.$container-max-width;
+  margin-inline: auto;
+  padding-inline: vars.$container-px-mobile;
+
+  @include mixins.on-tablet {
+    padding-inline: vars.$container-px-tablet;
+  }
+
+  @include mixins.on-desktop {
+    padding-inline: vars.$container-px-desktop;
+  }
+}
