@@ -1,42 +1,35 @@
 @use '../abstracts/variables' as vars;
 @use '../abstracts/mixins' as mixins;
 
-.recommended {
-  padding-block: 64px;
-
-  @include mixins.on-tablet {
-    padding-block: 120px;
-  }
-}
-
 .recommended__title {
   margin-bottom: 48px;
-  font-size: vars.$h2-size-mobile;
+  font-size: vars.$section-title-mobile;
   font-weight: vars.$font-weight-bold;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: vars.$color-ink;
 
   @include mixins.on-tablet {
-    margin-bottom: 56px;
-    font-size: vars.$h2-size-tablet;
+    font-size: vars.$section-title-tablet;
   }
 
   @include mixins.on-desktop {
-    font-size: vars.$h2-size-desktop;
+    font-size: vars.$section-title-desktop;
   }
 }
 
 .recommended__list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px vars.$grid-gap-mobile;
+  row-gap: 48px;
+}
+
+.recommended__item {
+  grid-column: span 2;
 
   @include mixins.on-tablet {
-    gap: 56px vars.$grid-gap-tablet;
+    grid-column: 2 / span 4;
   }
 
   @include mixins.on-desktop {
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: vars.$grid-gap-desktop;
+    grid-column: span 4;
   }
 }

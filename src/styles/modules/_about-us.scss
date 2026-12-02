@@ -2,10 +2,10 @@
 @use '../abstracts/mixins' as mixins;
 
 .about-us__banner {
-  display: block;
   width: 100%;
-  height: 200px;
+  height: 400px;
   object-fit: cover;
+  object-position: center;
 
   @include mixins.on-tablet {
     height: 400px;
@@ -17,46 +17,53 @@
 }
 
 .about-us__content {
-  padding-inline: vars.$container-px-mobile;
-  padding-block: 48px;
-  background-color: #fcfaef;
+  padding-block: 48px 72px;
+  background-color: vars.$color-about-bg;
   color: vars.$color-ink;
 
   @include mixins.on-tablet {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 24px;
-    padding-inline: vars.$container-px-tablet;
-    padding-block: 120px;
+    padding-block: 120px 140px;
   }
 
   @include mixins.on-desktop {
-    grid-template-columns: 5fr 4fr;
-    column-gap: 111px;
-    padding-inline: vars.$container-px-desktop;
+    padding-block: 120px 164px;
   }
 }
 
+.about-us__grid {
+  row-gap: 24px;
+}
+
 .about-us__title {
-  margin-bottom: 24px;
-  font-size: 32px;
+  grid-column: span 2;
+  font-size: vars.$section-title-mobile;
   font-weight: vars.$font-weight-bold;
   line-height: 1;
   letter-spacing: -0.02em;
 
   @include mixins.on-tablet {
-    margin-bottom: 0;
-    font-size: 40px;
+    grid-column: span 3;
+    font-size: vars.$section-title-tablet;
   }
 
   @include mixins.on-desktop {
-    font-size: 48px;
+    grid-column: 1 / span 6;
+    font-size: vars.$section-title-desktop;
   }
 }
 
 .about-us__text {
+  grid-column: span 2;
   font-size: vars.$body-size;
-  font-weight: 400;
+  font-weight: vars.$font-weight-regular;
   line-height: 1.4;
   letter-spacing: 0.15px;
+
+  @include mixins.on-tablet {
+    grid-column: span 3;
+  }
+
+  @include mixins.on-desktop {
+    grid-column: 7 / span 6;
+  }
 }
